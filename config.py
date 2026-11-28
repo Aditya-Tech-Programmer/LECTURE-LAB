@@ -2,7 +2,7 @@
 
 """config.py - constants only, no functions."""
 
-MODEL = "gemini-flash-lite-latest"
+MODEL = "gemini-2.5-flash-lite"
 LANGUAGES = ["English", "Hindi", "Hinglish"]
 LEVELS = ["Beginner", "Intermediate", "Advanced"]
 
