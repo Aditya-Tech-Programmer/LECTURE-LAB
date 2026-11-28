@@ -1,4 +1,5 @@
 
+
 """app.py - Streamlit screens and tabs."""
 import html
 import json
@@ -51,7 +52,7 @@ html, body, [class*="css"], .stApp { font-family: 'Poppins', 'Segoe UI', sans-se
 .brand-sub { color:#94a3b8; font-size: 12px; margin-bottom: 14px; }
 
 /* hero */
-.hero { text-align:center; padding: 34px 10px 10px; }
+.hero { text-align:center; padding: 0 10px 10px; }
 .hero h1 { font-size: clamp(38px, 6vw, 68px); font-weight: 800; margin: 0; line-height: 1.1;
   background: linear-gradient(90deg,#818cf8,#c084fc,#f472b6,#fb923c,#818cf8); background-size: 300% 100%;
   -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: flow 8s linear infinite; }
@@ -131,13 +132,13 @@ div.stButton > button:hover, div.stDownloadButton > button:hover, div[data-testi
 [data-testid="stCaptionContainer"] * { color: #94a3b8; }
 
 /* header icons (Share, star, menu) */
-[data-testid="stToolbar"] *, [data-testid="stHeader"] * { color: #e2e8f0 !important; fill: #e2e8f0 !important; }
+[data-testid="stToolbar"] { background: #f1f5f9 !important; border-radius: 14px; padding: 2px 10px; margin-top: 6px; }
+[data-testid="stToolbar"] *, [data-testid="stToolbar"] button, [data-testid="stToolbar"] a { color: #1e293b !important; }
 
-/* dropdowns: dark glass with light text */
-[data-baseweb="select"] > div { background: rgba(255,255,255,.08) !important; border: 1px solid rgba(255,255,255,.18) !important;
-  border-radius: 12px !important; }
-[data-baseweb="select"] *, [data-baseweb="select"] input { color: #f8fafc !important; }
-[data-baseweb="select"] svg { fill: #f8fafc !important; }
+/* dropdowns: light box with dark text (always readable) */
+[data-baseweb="select"] > div { background: #f1f5f9 !important; border: 1px solid #cbd5e1 !important; border-radius: 12px !important; }
+[data-baseweb="select"] *, [data-baseweb="select"] input, [data-testid="stSelectbox"] * { color: #0f172a !important; -webkit-text-fill-color: #0f172a !important; }
+[data-baseweb="select"] svg { fill: #0f172a !important; }
 [data-testid="stSidebar"] button[kind="header"] *, [data-testid="stSidebarCollapseButton"] * { color:#e2e8f0 !important; }
 
 /* alerts keep readable on dark */
@@ -155,6 +156,42 @@ div.stButton > button *, div.stDownloadButton > button *, div[data-testid="stFor
 .stTabs [aria-selected="true"] p { color: #fff !important; }
 .chip, .glass { color: #e2e8f0; }
 .step h4 { color: #f8fafc; } .step span { color: #94a3b8; }
+
+/* ================= extra 3D design ================= */
+.steps { perspective: 1200px; }
+.step { transform-style: preserve-3d; position: relative; overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.12); }
+.step::after { content:""; position:absolute; inset:0; background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,.12) 50%, transparent 70%);
+  transform: translateX(-100%); transition: transform .7s; }
+.step:hover { transform: translateY(-12px) rotateX(10deg) rotateY(-10deg) scale(1.03);
+  box-shadow: 0 30px 60px rgba(99,102,241,.45), 0 0 0 1px rgba(167,139,250,.5); }
+.step:hover::after { transform: translateX(100%); }
+.step .n { transform: translateZ(40px); box-shadow: 0 10px 20px rgba(139,92,246,.5); }
+.chip { transition: transform .25s, box-shadow .25s; box-shadow: 0 6px 0 rgba(15,12,41,.6), 0 10px 20px rgba(0,0,0,.3); }
+.chip:hover { transform: translateY(-4px) rotate(-1deg); box-shadow: 0 10px 0 rgba(15,12,41,.6), 0 16px 26px rgba(139,92,246,.4); }
+
+/* chunky 3D buttons */
+div.stButton > button, div.stDownloadButton > button, div[data-testid="stFormSubmitButton"] > button {
+  box-shadow: 0 6px 0 #4c1d95, 0 14px 24px rgba(139,92,246,.45); transform: translateY(0); }
+div.stButton > button:hover, div.stDownloadButton > button:hover, div[data-testid="stFormSubmitButton"] > button:hover {
+  transform: translateY(-3px); box-shadow: 0 9px 0 #4c1d95, 0 20px 32px rgba(236,72,153,.45); }
+div.stButton > button:active, div.stDownloadButton > button:active, div[data-testid="stFormSubmitButton"] > button:active {
+  transform: translateY(5px); box-shadow: 0 1px 0 #4c1d95, 0 4px 10px rgba(139,92,246,.4); }
+
+/* 3D tabs, cards, video */
+.stTabs [data-baseweb="tab-list"] { box-shadow: inset 0 2px 8px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.25); }
+.stTabs [aria-selected="true"] { box-shadow: 0 6px 0 #4c1d95, 0 12px 20px rgba(139,92,246,.4); transform: translateY(-2px); }
+[data-testid="stMetric"] { transition: transform .3s, box-shadow .3s; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+[data-testid="stMetric"]:hover { transform: perspective(700px) rotateX(8deg) translateY(-6px); box-shadow: 0 24px 44px rgba(99,102,241,.4); }
+[data-testid="stExpander"] { transition: transform .25s, box-shadow .25s; box-shadow: 0 8px 22px rgba(0,0,0,.3); }
+[data-testid="stExpander"]:hover { transform: translateX(6px); box-shadow: -6px 10px 28px rgba(139,92,246,.35); }
+[data-testid="stVideo"] { perspective: 1000px; }
+[data-testid="stVideo"] video, [data-testid="stVideo"] iframe { transition: transform .5s; box-shadow: 0 30px 60px rgba(0,0,0,.6), 0 0 40px rgba(99,102,241,.25); }
+[data-testid="stVideo"]:hover video, [data-testid="stVideo"]:hover iframe { transform: rotateY(-4deg) rotateX(2deg) scale(1.01); }
+.glass { box-shadow: 0 16px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.15); }
+[data-testid="stRadio"] label { transition: transform .2s, box-shadow .2s; }
+[data-testid="stRadio"] label:hover { transform: translateX(6px) translateZ(0); box-shadow: 0 8px 20px rgba(139,92,246,.3); }
+.stTextInput input { box-shadow: inset 0 3px 10px rgba(0,0,0,.35), 0 8px 24px rgba(99,102,241,.2) !important; }
 """
 
 
@@ -182,9 +219,9 @@ def reset_state():
 
 # ------------------------------------------------------------ input screen
 def show_input_screen(client, level, language):
+    show_hero_3d()
     st.markdown("""
     <div class="hero">
-      <div class="float" style="font-size:64px">🎓</div>
       <h1>LectureLab</h1>
       <p>Paste a YouTube lecture and get notes, 3D flashcards and a self-grading quiz in seconds.</p>
       <div class="chips">
@@ -351,6 +388,79 @@ FLIP_HTML = r"""
 def show_flip_deck(cards):
     safe = json.dumps(cards).replace("</", "<\\/")
     components.html(FLIP_HTML.replace("__CARDS__", safe), height=470)
+
+
+
+# ------------------------------------------------------------- 3D hero scene
+HERO_3D_HTML = r"""
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin:0; background:transparent; overflow:hidden; }
+  .scene { perspective: 900px; height: 320px; display:flex; align-items:center; justify-content:center; position:relative; }
+  .world { position:relative; width:160px; height:160px; transform-style:preserve-3d; transition: transform .12s ease-out; }
+  .cube { position:absolute; inset:0; transform-style:preserve-3d; animation: spin 16s linear infinite; }
+  @keyframes spin { from { transform: rotateX(-22deg) rotateY(0deg); } to { transform: rotateX(-22deg) rotateY(360deg); } }
+  .face { position:absolute; width:160px; height:160px; display:flex; align-items:center; justify-content:center;
+          font-size:58px; border-radius:20px; border:1px solid rgba(255,255,255,.45);
+          background: linear-gradient(135deg, rgba(99,102,241,.65), rgba(236,72,153,.5));
+          box-shadow: inset 0 0 45px rgba(255,255,255,.22), 0 0 35px rgba(139,92,246,.55); }
+  .f1 { transform: translateZ(80px); }
+  .f2 { transform: rotateY(180deg) translateZ(80px); }
+  .f3 { transform: rotateY(90deg) translateZ(80px); }
+  .f4 { transform: rotateY(-90deg) translateZ(80px); }
+  .f5 { transform: rotateX(90deg) translateZ(80px); }
+  .f6 { transform: rotateX(-90deg) translateZ(80px); }
+  .core { position:absolute; left:50%; top:50%; width:60px; height:60px; margin:-30px 0 0 -30px; border-radius:50%;
+          background: radial-gradient(circle at 35% 30%, #fff, #a78bfa 55%, #6366f1); filter: blur(1px);
+          box-shadow: 0 0 60px 20px rgba(167,139,250,.7); animation: pulse 3s ease-in-out infinite; }
+  @keyframes pulse { 50% { transform: scale(1.25); } }
+  .ring { position:absolute; left:50%; top:50%; border-radius:50%; transform-style:preserve-3d; }
+  .r1 { width:300px; height:300px; margin:-150px 0 0 -150px; border:2px solid rgba(165,180,252,.65);
+        animation: ring1 9s linear infinite; }
+  .r2 { width:380px; height:380px; margin:-190px 0 0 -190px; border:2px dashed rgba(244,114,182,.55);
+        animation: ring2 13s linear infinite reverse; }
+  @keyframes ring1 { from { transform: rotateX(72deg) rotateZ(0deg); } to { transform: rotateX(72deg) rotateZ(360deg); } }
+  @keyframes ring2 { from { transform: rotateY(-40deg) rotateX(68deg) rotateZ(0deg); } to { transform: rotateY(-40deg) rotateX(68deg) rotateZ(360deg); } }
+  .orb { position:absolute; top:-15px; left:50%; margin-left:-15px; width:30px; height:30px; border-radius:50%;
+         background: radial-gradient(circle at 30% 30%, #fff, #f472b6 60%, #be185d); box-shadow: 0 0 20px #f472b6; }
+  .r2 .orb { background: radial-gradient(circle at 30% 30%, #fff, #38bdf8 60%, #0369a1); box-shadow: 0 0 20px #38bdf8; }
+  .dot { position:absolute; width:5px; height:5px; border-radius:50%; background:#fff; opacity:.0; animation: tw 4s ease-in-out infinite; }
+  @keyframes tw { 50% { opacity:.9; } }
+  .floor { position:absolute; bottom:6px; left:50%; width:240px; height:40px; margin-left:-120px; border-radius:50%;
+           background: radial-gradient(ellipse, rgba(139,92,246,.55), transparent 70%); filter: blur(8px); }
+</style>
+<div class="scene" id="scene">
+  <div class="floor"></div>
+  <div class="world" id="world">
+    <div class="ring r1"><div class="orb"></div></div>
+    <div class="ring r2"><div class="orb"></div></div>
+    <div class="core"></div>
+    <div class="cube">
+      <div class="face f1">🎓</div><div class="face f2">📝</div><div class="face f3">🃏</div>
+      <div class="face f4">🧠</div><div class="face f5">📊</div><div class="face f6">▶️</div>
+    </div>
+  </div>
+</div>
+<script>
+  const scene = document.getElementById("scene"), world = document.getElementById("world");
+  for (let i = 0; i < 40; i++) {
+    const d = document.createElement("div"); d.className = "dot";
+    d.style.left = Math.random() * 100 + "%"; d.style.top = Math.random() * 100 + "%";
+    d.style.animationDelay = (Math.random() * 4) + "s";
+    d.style.transform = "translateZ(" + (Math.random() * 300 - 150) + "px)";
+    scene.appendChild(d);
+  }
+  document.addEventListener("mousemove", e => {
+    const x = e.clientX / window.innerWidth - 0.5, y = e.clientY / window.innerHeight - 0.5;
+    world.style.transform = "rotateY(" + (x * 50) + "deg) rotateX(" + (-y * 35) + "deg)";
+  });
+  document.addEventListener("mouseleave", () => { world.style.transform = "rotateY(0) rotateX(0)"; });
+</script>
+"""
+
+
+def show_hero_3d():
+    components.html(HERO_3D_HTML, height=330)
 
 
 # --------------------------------------------------------------- flashcards
