@@ -1,4 +1,5 @@
 
+
 """app.py - Streamlit screens and tabs."""
 import html
 import json
@@ -132,11 +133,13 @@ div.stButton > button:hover, div.stDownloadButton > button:hover, div[data-testi
 
 /* header icons (Share, star, menu) */
 [data-testid="stToolbar"] { background: transparent !important; filter: invert(1) hue-rotate(180deg); }
+[data-testid="stToolbar"] * { color: #1e293b !important; }
 
 /* dropdowns: light box with dark text (always readable) */
 [data-baseweb="select"] > div { background: #f1f5f9 !important; border: 1px solid #cbd5e1 !important; border-radius: 12px !important; }
-[data-baseweb="select"] *, [data-baseweb="select"] input { color: #0f172a !important; -webkit-text-fill-color: #0f172a !important; }
-[data-testid="stSelectbox"] label, [data-testid="stSelectbox"] label *, [data-testid="stSelectbox"] [data-testid="stWidgetLabel"] *,
+[data-baseweb="select"] *, [data-baseweb="select"] input, [data-testid="stSelectbox"] * {
+  color: #0f172a !important; -webkit-text-fill-color: #0f172a !important; opacity: 1 !important; }
+div[data-testid="stSelectbox"] label, div[data-testid="stSelectbox"] label *, div[data-testid="stSelectbox"] [data-testid="stWidgetLabel"] *,
 [data-testid="stTextInput"] label, [data-testid="stTextInput"] label * { color: #f1f5f9 !important; -webkit-text-fill-color: #f1f5f9 !important; }
 [data-baseweb="select"] svg { fill: #0f172a !important; }
 [data-testid="stSidebar"] button[kind="header"] *, [data-testid="stSidebarCollapseButton"] * { color:#e2e8f0 !important; }
