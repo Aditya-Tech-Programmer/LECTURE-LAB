@@ -1,5 +1,4 @@
 
-
 """app.py - Streamlit screens and tabs."""
 import html
 import json
@@ -132,12 +131,13 @@ div.stButton > button:hover, div.stDownloadButton > button:hover, div[data-testi
 [data-testid="stCaptionContainer"] * { color: #94a3b8; }
 
 /* header icons (Share, star, menu) */
-[data-testid="stToolbar"] { background: #f1f5f9 !important; border-radius: 14px; padding: 2px 10px; margin-top: 6px; }
-[data-testid="stToolbar"] *, [data-testid="stToolbar"] button, [data-testid="stToolbar"] a { color: #1e293b !important; }
+[data-testid="stToolbar"] { background: transparent !important; filter: invert(1) hue-rotate(180deg); }
 
 /* dropdowns: light box with dark text (always readable) */
 [data-baseweb="select"] > div { background: #f1f5f9 !important; border: 1px solid #cbd5e1 !important; border-radius: 12px !important; }
-[data-baseweb="select"] *, [data-baseweb="select"] input, [data-testid="stSelectbox"] * { color: #0f172a !important; -webkit-text-fill-color: #0f172a !important; }
+[data-baseweb="select"] *, [data-baseweb="select"] input { color: #0f172a !important; -webkit-text-fill-color: #0f172a !important; }
+[data-testid="stSelectbox"] label, [data-testid="stSelectbox"] label *, [data-testid="stSelectbox"] [data-testid="stWidgetLabel"] *,
+[data-testid="stTextInput"] label, [data-testid="stTextInput"] label * { color: #f1f5f9 !important; -webkit-text-fill-color: #f1f5f9 !important; }
 [data-baseweb="select"] svg { fill: #0f172a !important; }
 [data-testid="stSidebar"] button[kind="header"] *, [data-testid="stSidebarCollapseButton"] * { color:#e2e8f0 !important; }
 
@@ -156,6 +156,15 @@ div.stButton > button *, div.stDownloadButton > button *, div[data-testid="stFor
 .stTabs [aria-selected="true"] p { color: #fff !important; }
 .chip, .glass { color: #e2e8f0; }
 .step h4 { color: #f8fafc; } .step span { color: #94a3b8; }
+
+/* link box: light field with dark readable text */
+.stTextInput input, .stTextInput [data-baseweb="input"], .stTextInput [data-baseweb="base-input"] {
+  background: #f1f5f9 !important; color: #0f172a !important; -webkit-text-fill-color: #0f172a !important; }
+.stTextInput input::placeholder { color: #64748b !important; -webkit-text-fill-color: #64748b !important; }
+[data-testid="InputInstructions"], [data-testid="InputInstructions"] * { color: #64748b !important; }
+
+/* alerts: dark glass, light text (no white inner box) */
+[data-testid="stAlert"] > div, [data-testid="stAlertContainer"], [data-testid="stAlertContainer"] > div { background: transparent !important; }
 
 /* ================= extra 3D design ================= */
 .steps { perspective: 1200px; }
@@ -274,7 +283,7 @@ def notes_to_markdown(notes):
 def show_notes_tab():
     notes = st.session_state.notes
     st.subheader("Summary")
-    st.info(notes["summary"])
+    st.markdown(f'<div class="glass">{html.escape(notes["summary"])}</div>', unsafe_allow_html=True)
 
     st.subheader("Short notes")
     for ch in notes["chapters"]:
