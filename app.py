@@ -112,6 +112,49 @@ div.stButton > button:hover, div.stDownloadButton > button:hover, div[data-testi
 .stat { padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; color:#fff;
   background: linear-gradient(135deg,rgba(99,102,241,.7),rgba(236,72,153,.7)); }
 .footer { text-align:center; color:#64748b; font-size: 13px; margin-top: 40px; }
+
+/* ---- force readable text in any browser theme ---- */
+.stApp, .stApp p, .stApp li, .stApp label, .stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp h5, .stApp h6,
+[data-testid="stMarkdownContainer"], [data-testid="stMarkdownContainer"] *,
+[data-testid="stWidgetLabel"], [data-testid="stWidgetLabel"] *,
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] *,
+[data-testid="stSidebar"] p, [data-testid="stSidebar"] label, [data-testid="stSidebar"] h1, [data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3, [data-testid="stSidebar"] span,
+[data-testid="stSlider"] *, [data-testid="stRadio"] *, [data-testid="stExpander"] *,
+[data-testid="stForm"] p, [data-testid="stForm"] label,
+.stTabs [data-baseweb="tab"] p, [data-testid="stMetricLabel"] *, [data-testid="stAlert"] * {
+  color: #f1f5f9;
+}
+[data-testid="stSidebar"] *, [data-testid="stSlider"] [data-testid="stSliderTickBarMin"],
+[data-testid="stSlider"] [data-testid="stSliderTickBarMax"] { color: #e2e8f0; }
+[data-testid="stSliderThumbValue"] { color: #f9a8d4 !important; font-weight: 700; }
+[data-testid="stCaptionContainer"] * { color: #94a3b8; }
+
+/* header icons (Share, star, menu) */
+[data-testid="stToolbar"] *, [data-testid="stHeader"] * { color: #e2e8f0 !important; fill: #e2e8f0 !important; }
+
+/* dropdowns: dark glass with light text */
+[data-baseweb="select"] > div { background: rgba(255,255,255,.08) !important; border: 1px solid rgba(255,255,255,.18) !important;
+  border-radius: 12px !important; }
+[data-baseweb="select"] *, [data-baseweb="select"] input { color: #f8fafc !important; }
+[data-baseweb="select"] svg { fill: #f8fafc !important; }
+[data-testid="stSidebar"] button[kind="header"] *, [data-testid="stSidebarCollapseButton"] * { color:#e2e8f0 !important; }
+
+/* alerts keep readable on dark */
+[data-testid="stAlert"] { background: rgba(255,255,255,.08) !important; border: 1px solid rgba(255,255,255,.15); }
+
+/* radio options in the quiz */
+[data-testid="stRadio"] label { background: rgba(255,255,255,.05); border-radius: 12px; padding: 8px 12px;
+  margin-bottom: 6px; border: 1px solid rgba(255,255,255,.08); }
+[data-testid="stRadio"] label:hover { border-color: #a78bfa; }
+
+/* keep gradient headings and buttons as designed */
+.brand, .hero h1, .study-title, [data-testid="stMetricValue"], [data-testid="stMetricValue"] * {
+  -webkit-text-fill-color: transparent; color: transparent !important; }
+div.stButton > button *, div.stDownloadButton > button *, div[data-testid="stFormSubmitButton"] > button * { color: #fff !important; }
+.stTabs [aria-selected="true"] p { color: #fff !important; }
+.chip, .glass { color: #e2e8f0; }
+.step h4 { color: #f8fafc; } .step span { color: #94a3b8; }
 """
 
 
