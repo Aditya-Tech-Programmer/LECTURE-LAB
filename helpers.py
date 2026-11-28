@@ -5,7 +5,7 @@
 def youtube_id(url):
     """Return the 11-character YouTube video ID, or None."""
     url = (url or "").strip()
-    for marker in ("watch?v=", "youtu.be/", "/shorts/"):
+   for marker in ("watch?v=", "youtu.be/", "/shorts/", "/live/"):
         if marker in url:
             video_id = url.split(marker)[1][:11]
             return video_id if len(video_id) == 11 else None
