@@ -160,6 +160,15 @@ div.stButton > button *, div.stDownloadButton > button *, div[data-testid="stFor
 .chip, .glass { color: #e2e8f0; }
 .step h4 { color: #f8fafc; } .step span { color: #94a3b8; }
 
+/* sidebar logo */
+.brand-wrap { display:flex; align-items:center; gap:12px; margin: 4px 0 18px; }
+.brand-icon { width:52px; height:52px; flex:0 0 52px; border-radius:16px; display:flex; align-items:center; justify-content:center;
+  font-size:30px; background: linear-gradient(135deg,#6366f1,#a855f7 55%,#ec4899); transform: rotate(-6deg);
+  box-shadow: 0 5px 0 #4c1d95, 0 12px 24px rgba(139,92,246,.55); animation: bob 3.2s ease-in-out infinite; }
+.brand { font-size: 28px !important; font-weight: 800; line-height: 1.1; margin: 0 !important;
+  background: linear-gradient(90deg,#c7d2fe,#f9a8d4) !important; -webkit-background-clip: text !important; }
+.brand-sub { color: #cbd5e1 !important; font-size: 13px !important; margin-top: 4px; font-weight: 500; }
+
 /* link box: light field with dark readable text */
 .stTextInput input, .stTextInput [data-baseweb="input"], .stTextInput [data-baseweb="base-input"] {
   background: #f1f5f9 !important; color: #0f172a !important; -webkit-text-fill-color: #0f172a !important; }
@@ -588,7 +597,7 @@ init_state()
 client = get_client()
 
 with st.sidebar:
-    st.markdown('<div class="brand">🎓 LectureLab</div><div class="brand-sub">YouTube lecture → study kit</div>', unsafe_allow_html=True)
+    st.markdown('<div class="brand-wrap"><div class="brand-icon">🎓</div><div><div class="brand">LectureLab</div><div class="brand-sub">YouTube lecture → study kit</div></div></div>', unsafe_allow_html=True)
     st.header("Settings")
     language = st.selectbox("Language", LANGUAGES)
     level = st.selectbox("Level", LEVELS)
